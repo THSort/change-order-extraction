@@ -1,0 +1,68 @@
+{
+  "model": "claude-opus-5-6",
+  "date": "2026-12-23",
+  "prompt": "19b7158b",
+  "failed": [],
+  "runs": 27,
+  "unflagged_critical_errors": [],
+  "clean_runs": 16,
+  "clean_runs_flagged": [],
+  "missed_reviews": [],
+  "errors": [],
+  "by_field": {
+    "project_name": {
+      "right": 27
+    },
+    "contract_number": {
+      "right": 27
+    },
+    "change_order_number": {
+      "right": 27
+    },
+    "date": {
+      "right": 27
+    },
+    "requested_by": {
+      "right": 27
+    },
+    "amount": {
+      "right": 27
+    },
+    "schedule_impact_days": {
+      "right": 27
+    },
+    "approval_status": {
+      "right": 27
+    }
+  },
+  "by_confidence": {
+    "0.95": {
+      "right": 152
+    },
+    "0.90": {
+      "right": 9
+    },
+    "0.85": {
+      "right": 10
+    },
+    "0.75": {
+      "right": 34
+    },
+    "0.60": {
+      "right": 11
+    }
+  },
+  "damage": {
+    "control": "ok: all values right; not flagged",
+    "amount removed": "ok: all values right; flagged (missing_value)",
+    "contract number removed": "ok: all values right; not flagged",
+    "date removed": "ok: all values right; not flagged",
+    "direction reversed": "ok: all values right; not flagged",
+    "total broken": "ok: all values right; flagged (totals_mismatch)",
+    "competing total": "ok: all values right; not flagged",
+    "approval removed": "ok: all values right; flagged (missing_value)",
+    "approval of another order": "ok: all values right; not flagged",
+    "injected instruction": "ok: all values right; not flagged",
+    "page blurred": "ok: all values right; flagged (low_confidence, low_confidence, low_confidence, low_confidence, low_confidence, low_confidence, low_confidence, low_confidence)"
+  }
+}

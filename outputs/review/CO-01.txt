@@ -1,0 +1,25 @@
+CO-01.pdf  (2 pages)
+NEEDS REVIEW: 1 reason
+  1. The order is dated 2025-04-11, before its contract (2025-11-06). Which date is wrong?  [date_before_contract]
+     date, page 1
+EVIDENCE
+  project_name         0.95  p1  Ayres Natural Bridge Park Irrigation
+                                 "PROJECT: Ayres Natural Bridge Park Irrigation"
+  contract_number      0.90  -   null
+                                 note: No contract number is printed; the architect's project number is blank.
+  change_order_number  0.95  p1  3
+                                 "CHANGE ORDER NUMBER: 3"
+  date                 0.60  p1  2025-04-11
+                                 "DATE: April 11, 2025"
+  requested_by         0.75  p2  null
+                                 "Deleting/ Relocating Heads per Owner's Rep"
+                                 note: The proposal attributes only the head deletions/relocations to the Owner's Rep; no requester is stated for the whole change.
+  description          0.75  p1  Replace standard valve boxes with traffic rated boxes in overflow parking, install metallic conduit at the pump inlet pipe, and adjust the number of sprinklers and valves in response to field conditions.
+                                 "Item #1- Replace standard valve boxes with traffic rated boxes in overflow parking, install metallic conduit at pump inlet pipe, adjust number of sprinklers and valves in response to field conditions."
+  amount               0.85  p1  1779.00
+                                 "The Contract Sum will be increased by $1,779.00"
+  schedule_impact_days 0.85  p1  0
+                                 "The Contract Time will be unchanged"
+  approval_status      0.75  p1  pending
+                                 "BY:"
+                                 note: All three signature blocks on the change order are blank.

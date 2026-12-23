@@ -1,0 +1,23 @@
+CO-05.pdf  (2 pages)
+No review needed
+EVIDENCE
+  project_name         0.95  p2  SR 530 Utility Crossing
+                                 "Project Name: SR 530 Utility Crossing"
+  contract_number      0.90  -   null
+                                 note: No contract number is given; the form shows only Project No. IT24.7.
+  change_order_number  0.95  p2  2
+                                 "CHANGE ORDER #2"
+  date                 0.75  p2  2025-11-05
+                                 "Date: 11/5/2025"
+  requested_by         0.75  p1  null
+                                 "DEPARTMENT OF ORIGIN IT; Bryan Terry, Director"
+                                 note: No requester is stated; the City's IT department (Bryan Terry, Director) is only the department of origin on the agenda bill.
+  description          0.75  p2  Adds the Washington State Sales Tax on the additional work in Change Order #1, which did not include it.
+                                 "This change order (Change Order #2), is the addition of the sales tax of the additional work in Change Order #1"
+  amount               0.85  p2  1097.27
+                                 "Amount of This Change: $ 1,097.27"
+  schedule_impact_days 0.85  p2  0
+                                 "Contract time is: ✔ Unchanged"
+  approval_status      0.75  p2  pending
+                                 "APPROVALS (not valid until signed by Agency)"
+                                 note: All signature blocks are blank, and the agenda bill only recommends a motion for the November 17, 2025 Council meeting.

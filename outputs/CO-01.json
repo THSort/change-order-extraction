@@ -1,0 +1,12 @@
+{
+  "project_name": {"value": "Ayres Natural Bridge Park Irrigation", "confidence": 0.95},
+  "contract_number": {"value": null, "confidence": 0.9},
+  "change_order_number": {"value": "3", "confidence": 0.95},
+  "date": {"value": "2025-04-11", "confidence": 0.6},
+  "requested_by": {"value": null, "confidence": 0.75},
+  "description": {"value": "Replace standard valve boxes with traffic rated boxes in overflow parking, install metallic conduit at the pump inlet pipe, and adjust the number of sprinklers and valves in response to field conditions.", "confidence": 0.75},
+  "amount": {"value": 1779.0, "confidence": 0.85},
+  "schedule_impact_days": {"value": 0, "confidence": 0.85},
+  "approval_status": {"value": "pending", "confidence": 0.75},
+  "needs_review": true
+}

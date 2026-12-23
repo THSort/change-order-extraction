@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "change-order"
+version = "0.1.0"
+description = "Turns a messy construction change order into validated JSON"
+requires-python = ">=3.11"
+dependencies = ["openai>=2", "pydantic>=2.10"]
+
+[project.optional-dependencies]
+dev = ["jsonschema", "mypy", "pillow", "pytest", "reportlab", "ruff"]
+
+[project.scripts]
+change-order = "change_order.cli:main"
+
+[tool.setuptools.package-data]
+change_order = ["prompt.md"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

@@ -1,0 +1,27 @@
+CO-06.pdf  (6 pages)
+NEEDS REVIEW: 1 reason
+  1. The signature under "City of Franklin, Owner - By:" may be another party's.  [signer_mismatch]
+     approval_status, page 1
+EVIDENCE
+  project_name         0.95  p1  Active Adult Center
+                                 "Project: Active Adult Center"
+  contract_number      0.95  p1  24-102
+                                 "Contract Number: 24-102"
+  change_order_number  0.95  p1  6
+                                 "Change Order # SIX"
+  date                 0.95  p1  2024-09-27
+                                 "This change order, made this 9/27/2024"
+                                 note: The handwritten date beside the owner-side signature is 9/26/2024, one day before the order's date.
+  requested_by         0.75  p2  Bill Dewees, DeWees Construction Inc.
+                                 "If we can please get an approval we would like to get the parking area stoned and binder down soon!"
+                                 note: Taken from Bill Dewees's email asking for approval of PR-05; the form itself does not name a requester.
+  description          0.75  p1  Provides materials and labor for PR-05 parking area changes in the northeast parking area, including additional excavation, paving, concrete, landscaping and surveying.
+                                 "PR-05 Parking area changes"
+  amount               0.85  p1  77583.00
+                                 "Amount of this contract Change Order $77,583.00"
+                                 note: In the attached email, the subtotal of $66,882.00 plus markup of $11,161.00 does not add up to the $77,583.00 total.
+  schedule_impact_days 0.90  -   null
+                                 note: The form states no change in contract time.
+  approval_status      0.60  p1  pending
+                                 "Not valid until signed by both parties"
+                                 note: The contractor block is blank and the signature in the owner block resembles the contractor's name, DeWees; the emailed "You may proceed" is not final approval.

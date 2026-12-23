@@ -1,0 +1,25 @@
+CO-03.pdf  (9 pages)
+No review needed
+EVIDENCE
+  project_name         0.85  p3  US 101, N OF SR 107 STABILIZE SLOPE
+                                 "CONTRACT TITLE: US 101, N OF SR 107 STABILIZE SLOPE"
+  contract_number      0.95  p3  009430
+                                 "CONTRACT NO: 009430"
+  change_order_number  0.95  p3  2
+                                 "CHANGE ORDER NO: 2"
+  date                 0.95  p3  2019-10-14
+                                 "DATE: 10/14/19"
+                                 note: The attached Change Record carries its own date of October 10, 2019.
+  requested_by         0.75  p3  Karen Boone, Project Engineer
+                                 "(X) Ordered by Engineer under the terms of Section 1-04.4 of the Standard Specifications"
+                                 note: The form marks only the role Engineer; Karen Boone is named as Project Engineer on the Change Record and checklist.
+  description          0.75  p4  Compensates the Contractor for additional effort associated with loose rip rap obstructions in the drilled shafts and for schedule recovery. Requires shaft work to be complete by October 31, 2019 and embankment work by November 5, 2019, with disincentives for late completion, and adds 20 working days to the Contract.
+                                 "This change order provides compensation for additional effort associated with anticipated loose rip rap obstructions, and guaranteed completion of the shaft work and embankment as stipulated below."
+  amount               0.95  p3  780000.00
+                                 "ESTIMATED NET CHANGE THIS ORDER: 780,000.00"
+  schedule_impact_days 0.95  p5  20
+                                 "Twenty (20) working days are added to the Contract as a result of this change order."
+                                 note: The unit is working days.
+  approval_status      0.75  p3  approved
+                                 "EXECUTED: STATE CONSTRUCTION ENGINEER"
+                                 note: Signed in the Executed block and dated 10/23/19, after the Contractor, Project Engineer and Region signed.

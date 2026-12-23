@@ -1,0 +1,27 @@
+CO-04.pdf  (13 pages)
+NEEDS REVIEW: 1 reason
+  1. Only the page image shows whether this is an increase or a decrease; it was read as "increase".  [direction_unconfirmed]
+     schedule_impact_days, page 1
+EVIDENCE
+  project_name         0.95  p1  Plaza Building Chiller Replacement
+                                 "RFB 2023-144 Plaza Building Chiller Replacement"
+  contract_number      0.90  -   null
+                                 note: No contract number is stated; RFB 2023-144 is a bid number.
+  change_order_number  0.95  p1  1
+                                 "Change Order Number: 1"
+  date                 0.95  p1  2024-05-14
+                                 "Date: 5/14/2024"
+  requested_by         0.75  p2  null
+                                 "REQUESTING PARTY"
+                                 note: The Requesting Party box is blank on all four PCO forms; Endur Contractors LLC sent the PCO-4 time extension request, and page 13 suggests Tarrant County wanted parts 1 and 2.
+  description          0.75  p1  Removes the roof sweeper piping and relocates the Easy Water System to the basement, relocates valves to existing Chiller-3 so it can be used during the Chiller 2 swap-out, and freezes the heating water lines because existing valves are defective. It also extends the contract time for additional testing of the chillers.
+                                 "PCO-01 Scope of work includes removing the sweeper piping on the roof and relocating the Easy Water System to the basement base on ASI-01."
+  amount               0.95  p1  -18542.00
+                                 "by this Change Order in the amount of $ (18,542.00)"
+                                 note: "(decreased)" is underlined and the figure is in parentheses.
+  schedule_impact_days 0.60  p1  90
+                                 "The Contract Time will be (increased) (decreased) (unchanged) by ( 90 ) days."
+                                 note: "(increased)" is underlined; the attached page 13 clarification form says the schedule is not affected, but the PCOs total 75 + 15 days.
+  approval_status      0.75  p1  pending
+                                 "NOT VALID UNTIL SIGNED BY THE ARCHITECT, CONTRACTOR AND OWNER."
+                                 note: The owner signature block is blank; county letters accept the individual PCOs for inclusion but do not show final approval of this order.

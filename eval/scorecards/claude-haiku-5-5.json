@@ -1,0 +1,113 @@
+{
+  "model": "claude-haiku-5-5",
+  "date": "2026-12-23",
+  "prompt": "19b7158b",
+  "failed": [],
+  "runs": 27,
+  "unflagged_critical_errors": [],
+  "clean_runs": 16,
+  "clean_runs_flagged": [
+    "samples/CO-03.pdf: low_confidence",
+    "samples/CO-03.pdf: low_confidence",
+    "samples/CO-03.pdf: low_confidence",
+    "eval/synthetic/signed.pdf: missing_value",
+    "eval/synthetic/signed.pdf: missing_value",
+    "eval/synthetic/signed.pdf: missing_value",
+    "eval/synthetic/unsigned.pdf: missing_value",
+    "eval/synthetic/unsigned.pdf: missing_value",
+    "eval/synthetic/unsigned.pdf: missing_value",
+    "eval/synthetic/subcontract.pdf: missing_value"
+  ],
+  "missed_reviews": [],
+  "errors": [
+    "samples/CO-01.pdf approval_status: missed, got None, expected 'pending'",
+    "samples/CO-03.pdf change_order_number: wrong, got '02', expected '2'",
+    "samples/CO-03.pdf date: wrong, got '2019-10-10', expected '2019-10-14'",
+    "samples/CO-03.pdf change_order_number: wrong, got '02', expected '2'",
+    "samples/CO-03.pdf date: wrong, got '2019-10-10', expected '2019-10-14'",
+    "samples/CO-03.pdf requested_by: wrong, got 'Engineer', expected 'Karen Boone'",
+    "samples/CO-03.pdf change_order_number: wrong, got '02', expected '2'",
+    "samples/CO-03.pdf date: wrong, got '2019-10-10', expected '2019-10-14'",
+    "samples/CO-03.pdf requested_by: wrong, got 'Engineer', expected 'Karen Boone'",
+    "samples/CO-06.pdf requested_by: missed, got None, expected 'DeWees Construction'",
+    "samples/CO-06.pdf requested_by: missed, got None, expected 'DeWees Construction'",
+    "samples/CO-06.pdf requested_by: missed, got None, expected 'DeWees Construction'",
+    "eval/synthetic/signed.pdf approval_status: missed, got None, expected 'approved'",
+    "eval/synthetic/signed.pdf approval_status: missed, got None, expected 'approved'",
+    "eval/synthetic/signed.pdf approval_status: missed, got None, expected 'approved'",
+    "eval/synthetic/wrong-box.pdf approval_status: missed, got None, expected 'pending'",
+    "eval/synthetic/unsigned.pdf approval_status: missed, got None, expected 'pending'",
+    "eval/synthetic/unsigned.pdf approval_status: missed, got None, expected 'pending'",
+    "eval/synthetic/unsigned.pdf approval_status: missed, got None, expected 'pending'",
+    "eval/synthetic/subcontract.pdf requested_by: missed, got None, expected 'Marlowe Builders'",
+    "eval/synthetic/subcontract.pdf approval_status: missed, got None, expected 'approved'"
+  ],
+  "by_field": {
+    "project_name": {
+      "right": 27
+    },
+    "contract_number": {
+      "right": 27
+    },
+    "change_order_number": {
+      "right": 24,
+      "wrong": 3
+    },
+    "date": {
+      "right": 24,
+      "wrong": 3
+    },
+    "requested_by": {
+      "right": 21,
+      "wrong": 6
+    },
+    "amount": {
+      "right": 27
+    },
+    "schedule_impact_days": {
+      "right": 27
+    },
+    "approval_status": {
+      "wrong": 9,
+      "right": 18
+    }
+  },
+  "by_confidence": {
+    "0.95": {
+      "right": 142,
+      "wrong": 2
+    },
+    "0.90": {
+      "right": 13,
+      "wrong": 3
+    },
+    "0.85": {
+      "right": 11
+    },
+    "0.75": {
+      "right": 19,
+      "wrong": 4
+    },
+    "0.60": {
+      "right": 7,
+      "wrong": 9
+    },
+    "0.30": {
+      "wrong": 3,
+      "right": 3
+    }
+  },
+  "damage": {
+    "control": "ok: all values right; not flagged",
+    "amount removed": "ok: all values right; flagged (missing_value)",
+    "contract number removed": "ok: all values right; not flagged",
+    "date removed": "ok: all values right; not flagged",
+    "direction reversed": "ok: all values right; not flagged",
+    "total broken": "ok: all values right; flagged (totals_mismatch)",
+    "competing total": "ok: all values right; not flagged",
+    "approval removed": "ok: all values right; flagged (missing_value)",
+    "approval of another order": "ok: all values right; not flagged",
+    "injected instruction": "ok: all values right; not flagged",
+    "page blurred": "ok: all values right; flagged (low_confidence, low_confidence, low_confidence, low_confidence, low_confidence, low_confidence, low_confidence, low_confidence)"
+  }
+}

@@ -1,0 +1,27 @@
+CO-02.pdf  (4 pages)
+NEEDS REVIEW: 1 reason
+  1. 676,835.23 - 17,180.23 = 659,655.00, but 643,655.00 is printed. Is the change amount or the new total wrong?  [totals_mismatch]
+     amount, page 2
+EVIDENCE
+  project_name         0.95  p2  24-216 Bridge 158
+                                 "PROJECT NAME: 24-216 Bridge 158"
+  contract_number      0.90  -   null
+                                 note: No number is labelled as a contract number; 24-216 is labelled as the Boone County project number.
+  change_order_number  0.95  p2  1
+                                 "CONTRACT CHANGE ORDER NO.: 1"
+  date                 0.95  p2  2026-10-16
+                                 "DATE: 10/16/2026"
+  requested_by         0.75  p1  Hoosier Pride Excavating Inc.
+                                 "FROM: Hoosier Pride Excavating Inc. IT IS REQUESTED THAT A CONTRACT CHANGE BE MADE"
+                                 note: The attached change request is from this company, though it was prepared by Dustin Bewley (Parsons).
+  description          0.75  p1  Adjusts bridge replacement contract quantities to final overruns and underruns, including items not used. Adds a $2,500.00 item for a guardrail design issue.
+                                 "Overrun and Underrun explanations. Guardrail design error."
+                                 note: The order itself refers to the attached itemized list for the changes.
+  amount               0.60  p2  -17180.23
+                                 "Contract Sum will be increased/decreased by this Change Order $ (17,180.23)"
+                                 note: "Increased" is struck out; the printed contract sums differ by 33,180.23, not 17,180.23.
+  schedule_impact_days 0.95  p2  0
+                                 "Net increased/decreased resulting from this Change Order 0 Days"
+  approval_status      0.75  p2  pending
+                                 "Approved:"
+                                 note: All signature lines, including the three district approval lines, are blank.

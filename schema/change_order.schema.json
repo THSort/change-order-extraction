@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AmountField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Net change. Increase positive, decrease negative.",
+          "title": "Value"
+        },
+        "confidence": {
+          "description": "Review-priority score for this answer, including null. Not a probability.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "AmountField",
+      "type": "object"
+    },
+    "DateField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The order's own date, YYYY-MM-DD.",
+          "title": "Value"
+        },
+        "confidence": {
+          "description": "Review-priority score for this answer, including null. Not a probability.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "DateField",
+      "type": "object"
+    },
+    "DaysField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "As printed. 0 means stated as unchanged.",
+          "title": "Value"
+        },
+        "confidence": {
+          "description": "Review-priority score for this answer, including null. Not a probability.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "DaysField",
+      "type": "object"
+    },
+    "StatusField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "enum": [
+                "approved",
+                "pending",
+                "rejected"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "confidence": {
+          "description": "Review-priority score for this answer, including null. Not a probability.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "StatusField",
+      "type": "object"
+    },
+    "TextField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "confidence": {
+          "description": "Review-priority score for this answer, including null. Not a probability.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "TextField",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One construction change order. A field that is not in the document is null.",
+  "properties": {
+    "project_name": {
+      "$ref": "#/$defs/TextField"
+    },
+    "contract_number": {
+      "$ref": "#/$defs/TextField"
+    },
+    "change_order_number": {
+      "$ref": "#/$defs/TextField"
+    },
+    "date": {
+      "$ref": "#/$defs/DateField"
+    },
+    "requested_by": {
+      "$ref": "#/$defs/TextField"
+    },
+    "description": {
+      "$ref": "#/$defs/TextField"
+    },
+    "amount": {
+      "$ref": "#/$defs/AmountField"
+    },
+    "schedule_impact_days": {
+      "$ref": "#/$defs/DaysField"
+    },
+    "approval_status": {
+      "$ref": "#/$defs/StatusField"
+    },
+    "needs_review": {
+      "description": "True if a check failed or a confidence is low.",
+      "title": "Needs Review",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "project_name",
+    "contract_number",
+    "change_order_number",
+    "date",
+    "requested_by",
+    "description",
+    "amount",
+    "schedule_impact_days",
+    "approval_status",
+    "needs_review"
+  ],
+  "title": "ChangeOrder",
+  "type": "object"
+}
