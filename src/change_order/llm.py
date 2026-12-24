@@ -191,7 +191,7 @@ def _describe_http_error(error: APIStatusError, model: str, client: OpenAI) -> s
         case 401 | 403:
             return f"{host} refused the key. Check LLM_API_KEY and LLM_BASE_URL."
         case 404:
-            return f'Model "{model}" is not available at {host}. Set LLM_MODEL to one it offers.'
+            return f'Model "{model}" is not available at {host}. Check LLM_MODEL and LLM_BASE_URL.'
         case 429:
             return f"{host} is rate limiting or the account is out of credit. Try again later."
         case code:
