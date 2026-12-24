@@ -113,7 +113,7 @@ The full contract is in [`schema/change_order.schema.json`](schema/change_order.
 
 The sample PDFs are not in the repo, because they contain names, emails and phone numbers. Put them in `samples/` to rerun them.
 
-**Names of real people from the samples are in this repo.** They appear in the outputs, the review notes, the evaluation labels and one scorecard. Consider that before you make the repo public.
+Names printed in the samples do appear in the outputs, the review notes, the evaluation labels and one scorecard.
 
 ## Project layout
 
