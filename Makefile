@@ -2,10 +2,11 @@
 .PHONY: help setup extract samples schema test check eval
 
 PYTHON := .venv/bin/python
-SAMPLES := $(wildcard samples/*.pdf)
 
 # Passed through the environment, so a file name can never run as a shell command.
+# Make would also export FILE itself, after expanding any $(...) inside it.
 export INPUT_PATH := $(value FILE)
+unexport FILE
 
 help: ## Show the commands
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-9s %s\n", $$1, $$2}'
@@ -21,12 +22,9 @@ setup: .venv/ready ## Install into .venv (also runs on first use)
 extract: .venv/ready ## FILE=<path>  Print the JSON for one change order
 	@$(PYTHON) -m change_order "$$INPUT_PATH"
 
-samples: $(SAMPLES:samples/%.pdf=outputs/%.json) ## Extract every PDF in samples/ (use -j6; delete outputs/ to redo)
-
-outputs/%.json: samples/%.pdf .venv/ready
+samples: .venv/ready ## Extract every PDF in samples/ into outputs/
 	@mkdir -p outputs/review
-	@$(PYTHON) -m change_order $< > $@.tmp 2> outputs/review/$*.txt || { cat outputs/review/$*.txt >&2; rm -f $@.tmp outputs/review/$*.txt; exit 1; }
-	@mv $@.tmp $@ && echo "$@"
+	@find samples -maxdepth 1 -iname '*.pdf' -print0 | xargs -0 -n 1 -P 6 sh scripts/extract_sample.sh
 
 schema: .venv/ready ## Regenerate the published JSON Schema
 	@$(PYTHON) -m change_order --schema > schema/change_order.schema.json

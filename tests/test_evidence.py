@@ -1,12 +1,11 @@
-import datetime
-from decimal import Decimal
+import time
 
 import pytest
-from conftest import TEXT, Build, pdf
+from conftest import TEXT, TODAY, build_extraction, pdf, plain_text
 
 from change_order import evidence
-from change_order.document import Document
-from change_order.evidence import Match
+from change_order.checks import run_checks
+from change_order.evidence import Match, match_quote
 
 
 @pytest.mark.parametrize(
@@ -36,36 +35,35 @@ def test_one_changed_digit_is_not_a_match() -> None:
         ("garbage", "garbage", Match.NOT_FOUND),
     ],
 )
-def test_two_witnesses(build: Build, text: str, ocr: str | None, expected: Match) -> None:
-    assert evidence.find(build().contract_number, pdf(text, ocr)) is expected
+def test_match_depends_on_both_readings(text: str, ocr: str | None, expected: Match) -> None:
+    assert match_quote(build_extraction().contract_number, pdf(text, ocr)) is expected
 
 
-def test_pasted_text_is_its_own_original(build: Build, pasted: Document) -> None:
-    assert evidence.find(build().amount, pasted) is Match.PASTED
+def test_pasted_text_is_its_own_original() -> None:
+    assert match_quote(build_extraction().amount, plain_text()) is Match.PLAIN_TEXT
 
 
-def test_wrong_page_citation_is_still_found(build: Build, pasted: Document) -> None:
-    assert evidence.find(build(date={"page": 7}).date, pasted) is Match.PASTED
+def test_wrong_page_citation_is_still_found() -> None:
+    assert match_quote(build_extraction(date={"page": 7}).date, plain_text()) is Match.PLAIN_TEXT
 
 
-def test_partial_match_needs_most_words_and_every_number(build: Build, pasted: Document) -> None:
+def test_partial_match_needs_most_words_and_every_number() -> None:
     quote = "Contract sum prior before this change: $50,000.00"
-    near = build(contract_sum_before={"quote": quote}).contract_sum_before
-    assert evidence.find(near, pasted) is Match.PARTIAL
-    wrong = build(contract_sum_before={"quote": quote.replace("50", "51")}).contract_sum_before
-    assert evidence.find(wrong, pasted) is Match.NOT_FOUND
+    near = build_extraction(contract_sum_before={"quote": quote}).contract_sum_before
+    assert match_quote(near, plain_text()) is Match.PARTIAL
+    wrong = build_extraction(
+        contract_sum_before={"quote": quote.replace("50", "51")}
+    ).contract_sum_before
+    assert match_quote(wrong, plain_text()) is Match.NOT_FOUND
 
 
-def test_values_must_be_in_their_quote() -> None:
-    assert evidence.supports_figure("Deduct ($1,250.00)", Decimal("1250"))
-    assert not evidence.supports_figure("Deduct ($1,250.00)", Decimal("125"))
-    assert evidence.supports_figure("Contract time is unchanged", Decimal(0))
-    assert not evidence.supports_figure("Contract time", Decimal(0))
-    assert evidence.supports_identifier("Change Order # SIX", "6")
-    assert evidence.supports_identifier("CO No. 2R1", "2R1")
-
-
-@pytest.mark.parametrize("quote", ["10/14/19", "Oct. 14, 2019", "14 October 2019", "2019-10-14"])
-def test_date_formats(quote: str) -> None:
-    assert evidence.supports_date(quote, datetime.date(2019, 10, 14))
-    assert not evidence.supports_date(quote, datetime.date(2019, 10, 15))
+def test_long_model_text_is_checked_quickly() -> None:
+    long_quote = "(" + " " * 5000 + "word " * 5000 + "_" * 20000
+    extraction = build_extraction(
+        amount={"quote": long_quote},
+        contract_sum_before={"figure": None},
+        contract_number={"quote": long_quote},
+    )
+    started = time.perf_counter()
+    run_checks(extraction, plain_text(long_quote), TODAY)
+    assert time.perf_counter() - started < 2

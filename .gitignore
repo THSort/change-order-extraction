@@ -12,7 +12,9 @@ __pycache__/
 .ruff_cache/
 
 # The sample PDFs contain names, emails and phone numbers, so they stay local
-samples/*.pdf
-eval/replies/
+samples/
+
+# Personal Claude Code settings
+.claude/settings.local.json
 
 .DS_Store

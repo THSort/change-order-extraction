@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["openai>=2", "pydantic>=2.10"]
 
 [project.optional-dependencies]
-dev = ["jsonschema", "mypy", "pillow", "pytest", "reportlab", "ruff"]
+dev = ["httpx2", "jsonschema", "mypy", "pillow", "pytest", "reportlab", "ruff"]
 
 [project.scripts]
 change-order = "change_order.cli:main"
@@ -22,8 +22,13 @@ change_order = ["prompt.md"]
 line-length = 100
 
 [tool.ruff.lint]
+ignore = ["SIM905"]  # a split string keeps the long word lists readable
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+pythonpath = ["eval"]
 
 [tool.mypy]
 strict = true
-files = ["src"]
+files = ["src", "eval/run_eval.py"]
+mypy_path = "src"

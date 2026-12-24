@@ -1,87 +1,62 @@
 """Command line entry point. JSON goes to stdout; everything for people goes to stderr."""
 
 import argparse
-import datetime
-import os
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
 
-from openai import OpenAI
+from . import report
+from .document import Document, DocumentError, load_file, load_text
+from .llm import LLMError, SetupError, create_client
+from .pipeline import run_pipeline
 
-from . import document, llm, report
-from .checks import run_checks
-from .confidence import Assessment, assess
-from .document import Document, DocumentError
-from .llm import LLMError
-from .models import FIELDS, RawExtraction
-
-DEFAULT_BASE_URL = "https://api.anthropic.com/v1/"
-DEFAULT_MODELS = {"api.anthropic.com": "claude-opus-5-6", "api.openai.com": "gpt-6.3-astra"}
+STDIN_ARGUMENT = "-"
 
 EXIT_FAILED = 1
 EXIT_BAD_INPUT = 2
 
 
-class SetupError(Exception):
-    """The environment is not configured. The message is shown to the user as is."""
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Turn a construction change order into JSON.")
-    parser.add_argument("file", nargs="?", help='a PDF or text file, or "-" for pasted text')
-    parser.add_argument("--schema", action="store_true", help="print the output schema and exit")
-    arguments = parser.parse_args()
+    arguments = _parse_arguments()
     if arguments.schema:
         print(report.schema_json())
         return 0
     if not arguments.file:
-        _say("Which file? Use: make extract FILE=<path>")
+        _print_to_stderr("Which file? Use: make extract FILE=<path>")
         return EXIT_BAD_INPUT
-
-    path = Path(arguments.file)
     try:
-        client, model = connect()
-        source = document.load_text(sys.stdin.buffer.read()) if str(path) == "-" else (
-            document.load(path)
-        )  # fmt: skip
-        raw, source, assessment = process(client, model, source)
+        _extract_and_print(arguments.file)
     except (DocumentError, SetupError) as error:
-        _say(f"Error: {error}")
+        _print_to_stderr(f"Error: {error}")
         return EXIT_BAD_INPUT
     except LLMError as error:
-        _say(f"Error: {error}")
+        _print_to_stderr(f"Error: {error}")
         return EXIT_FAILED
-
-    print(report.to_json(report.build_output(raw, assessment)))
-    _say(report.review_note(report.display_name(path), raw, source, assessment))
     return 0
 
 
-def connect() -> tuple[OpenAI, str]:
-    key = os.environ.get("LLM_API_KEY")
-    if not key:
-        raise SetupError("LLM_API_KEY is not set. See .env.example.")
-    base_url = os.environ.get("LLM_BASE_URL") or DEFAULT_BASE_URL
-    host = urlsplit(base_url).hostname or base_url
-    model = os.environ.get("LLM_MODEL") or DEFAULT_MODELS.get(host)
-    if not model:
-        raise SetupError(f"Set LLM_MODEL to a model that {host} offers.")
-    return OpenAI(api_key=key, base_url=base_url, timeout=llm.TIMEOUT_SECONDS), model
+def _parse_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Turn a construction change order into JSON.")
+    parser.add_argument("file", nargs="?", help='a PDF or text file, or "-" for pasted text')
+    parser.add_argument("--schema", action="store_true", help="print the output schema and exit")
+    return parser.parse_args()
 
 
-def process(
-    client: OpenAI, model: str, source: Document
-) -> tuple[RawExtraction, Document, Assessment]:
-    """The whole pipeline: read, verify, check, score."""
-    raw, seen = llm.extract(client, model, source, warn=_say)
-    cited = [getattr(raw, name).page for name in FIELDS]
-    verified = document.add_ocr(seen, (page for page in cited if page))
-    for warning in verified.warnings:
-        _say(f"Warning: {warning}")
-    issues = run_checks(raw, verified, today=datetime.date.today())
-    return raw, verified, assess(raw, verified, issues)
+def _extract_and_print(file_argument: str) -> None:
+    client, model = create_client()
+    document = _load_input(file_argument)
+    extraction, checked_document, assessment = run_pipeline(
+        client, model, document, warn=_print_to_stderr
+    )
+    print(report.to_json(report.build_output(extraction, assessment)))
+    name = "pasted text" if file_argument == STDIN_ARGUMENT else Path(file_argument).name
+    _print_to_stderr(report.review_note(name, extraction, checked_document, assessment))
 
 
-def _say(message: str) -> None:
+def _load_input(file_argument: str) -> Document:
+    if file_argument == STDIN_ARGUMENT:
+        return load_text(sys.stdin.buffer.read())
+    return load_file(Path(file_argument))
+
+
+def _print_to_stderr(message: str) -> None:
     print(message, file=sys.stderr)

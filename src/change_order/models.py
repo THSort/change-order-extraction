@@ -7,35 +7,31 @@ Values are parsed here, so a malformed reply fails at once and later code never 
 """
 
 import datetime
-from decimal import Decimal, InvalidOperation
+import re
+from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
 Status = Literal["approved", "pending", "rejected"]
+Direction = Literal["increase", "decrease", "none", "unclear"]
+PLAIN_NUMBER = re.compile(r"[0-9]{1,15}(?:\.[0-9]{1,6})?")  # no exponents, and a sane length
 
 
-class Strict(BaseModel):
+class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-def _check_figure(text: str) -> str:
-    try:
-        valid = Decimal(text).is_finite() and Decimal(text) >= 0
-    except InvalidOperation:
-        valid = False
-    if not valid:
+def _require_plain_number(text: str) -> str:
+    if not PLAIN_NUMBER.fullmatch(text):
         raise ValueError("must be a plain non-negative number such as 1250.00")
     return text
 
 
-Figure = Annotated[str, AfterValidator(_check_figure)]
+Figure = Annotated[str, AfterValidator(_require_plain_number)]
 
 
-# --- What the model reads -------------------------------------------------------------------
-
-
-class Citation(Strict):
+class Citation(StrictModel):
     """Exact words on a page. Declared first so the model copies before it interprets."""
 
     quote: str
@@ -64,13 +60,16 @@ class ChangeReading(Reading):
     """A printed figure and its direction, kept apart so that code applies the sign."""
 
     figure: Figure | None
-    direction: Literal["increase", "decrease", "none", "unclear"]
+    direction: Direction
 
     @property
     def value(self) -> Decimal | None:
         if self.figure is None:
             return None
         return -Decimal(self.figure) if self.direction == "decrease" else Decimal(self.figure)
+
+
+FieldReading = TextReading | DateReading | StatusReading | ChangeReading
 
 
 class FigureFact(Citation):
@@ -87,7 +86,7 @@ class DateFact(Citation):
     value: datetime.date | None
 
 
-class SignatureBlock(Strict):
+class SignatureBlock(StrictModel):
     label: str
     page: int
     party: Literal["owner_side", "contractor", "designer", "other", "unclear"]
@@ -101,7 +100,7 @@ class ApprovalStatement(Citation):
     kind: Literal["final", "recommendation_or_internal", "other_order"]
 
 
-class RawExtraction(Strict):
+class RawExtraction(StrictModel):
     """The model's complete reply for one document."""
 
     is_change_order: bool
@@ -121,15 +120,6 @@ class RawExtraction(Strict):
     contract_sum_after: FigureFact
     contract_date: DateFact
 
-    @model_validator(mode="after")
-    def _days_are_whole(self) -> "RawExtraction":
-        days = self.schedule_impact_days.value
-        if days is not None and days % 1:
-            raise ValueError("schedule_impact_days.figure must be a whole number")
-        return self
-
-
-# --- What the tool prints -------------------------------------------------------------------
 
 Confidence = Annotated[
     float,
@@ -141,32 +131,32 @@ Confidence = Annotated[
 ]
 
 
-class TextField(Strict):
+class TextField(StrictModel):
     value: str | None
     confidence: Confidence
 
 
-class DateField(Strict):
+class DateField(StrictModel):
     value: datetime.date | None = Field(description="The order's own date, YYYY-MM-DD.")
     confidence: Confidence
 
 
-class AmountField(Strict):
+class AmountField(StrictModel):
     value: float | None = Field(description="Net change. Increase positive, decrease negative.")
     confidence: Confidence
 
 
-class DaysField(Strict):
+class DaysField(StrictModel):
     value: int | None = Field(description="As printed. 0 means stated as unchanged.")
     confidence: Confidence
 
 
-class StatusField(Strict):
+class StatusField(StrictModel):
     value: Status | None
     confidence: Confidence
 
 
-class ChangeOrder(Strict):
+class ChangeOrder(StrictModel):
     """One construction change order. A field that is not in the document is null."""
 
     project_name: TextField

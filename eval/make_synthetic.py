@@ -10,6 +10,7 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib.pagesizes import letter
@@ -20,11 +21,17 @@ FOLDER = Path(__file__).parent / "synthetic"
 OWNER, CONTRACTOR, ARCHITECT = "Dana Whitlock", "Reuben Ostrow", "Priya Chandran"
 
 
+class Signature(NamedTuple):
+    block_label: str
+    signer: str
+    date: str
+
+
 @dataclass(frozen=True)
 class Form:
     name: str
     lines: tuple[str, ...]
-    signatures: tuple[tuple[str, str, str], ...]  # block label, signer ("" if blank), date
+    signatures: tuple[Signature, ...]
 
 
 STANDARD = (
@@ -66,9 +73,9 @@ SUBCONTRACT = (
 )
 
 
-def sign(owner: str, contractor: str, architect: str) -> tuple[tuple[str, str, str], ...]:
+def sign(owner: str, contractor: str, architect: str) -> tuple[Signature, ...]:
     names = (("Owner", owner), ("Contractor", contractor), ("Architect", architect))
-    return tuple((label, name, "4/24/25" if name else "") for label, name in names)
+    return tuple(Signature(label, name, "4/24/25" if name else "") for label, name in names)
 
 
 FORMS = (
@@ -79,7 +86,10 @@ FORMS = (
     Form(
         "subcontract",
         SUBCONTRACT,
-        (("General Contractor", OWNER, "7/1/25"), ("Subcontractor", CONTRACTOR, "7/2/25")),
+        (
+            Signature("General Contractor", OWNER, "7/1/25"),
+            Signature("Subcontractor", CONTRACTOR, "7/2/25"),
+        ),
     ),
 )
 
