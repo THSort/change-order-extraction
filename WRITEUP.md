@@ -26,7 +26,7 @@
 | Wrong amount, status or order number, not flagged | 0 | 0 |
 | Clean runs flagged by mistake | 0 of 16 | 10 of 16 |
 
-I measured this on 24 December 2026, before the latest rule changes, and cannot repeat it until my API limit resets on 1 January 2027. The prompt has not changed since. One result is known to differ: an order with its date removed now goes to review.
+I measured both on 24 December 2026 with the same prompt. The default model ran on the final code. The smaller model ran before the last rule changes, so its counts may differ slightly now.
 
 On the samples, CO-01, 02, 04 and 06 go to review, each for one named reason. CO-03 and CO-05 pass.
 
@@ -48,8 +48,8 @@ They rank risk. They are **not** calibrated probabilities, and 0.95 does not mea
 Above the review threshold, 10 of 194 values were wrong (5%). Below it, 11 of 22 were (50%).
 
 **Scores react to damage.** I ran nine edits of a clean text, one control and one blurred scan. The edits are removed fields, a reversed direction, a broken total, a competing price, an approval that belongs to another order, and an instruction telling the AI to change the amount.
-- The smaller model got every value right in all 11. The broken total, the missing amount, the missing approval and the blurred page went to review.
-- The default model did the same on the ten texts. The blurred page gave no result, because my API account reached its usage limit.
+- Both models got every value right in all 11. The broken total, the missing amount, the missing approval and the blurred page went to review.
+- With the default model, on the final code, the missing date went to review too. The smaller model ran before that rule existed.
 
 **What this does not show**
 - Repeated runs of the same document are not independent, and the counts are small.

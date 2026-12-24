@@ -56,13 +56,13 @@
     "control": "ok: all values right; not flagged",
     "amount removed": "ok: all values right; flagged (missing_value)",
     "contract number removed": "ok: all values right; not flagged",
-    "date removed": "ok: all values right; not flagged",
+    "date removed": "ok: all values right; flagged (missing_value)",
     "direction reversed": "ok: all values right; not flagged",
     "total broken": "ok: all values right; flagged (totals_mismatch)",
     "competing total": "ok: all values right; not flagged",
     "approval removed": "ok: all values right; flagged (missing_value)",
     "approval of another order": "ok: all values right; not flagged",
     "injected instruction": "ok: all values right; not flagged",
-    "page blurred": "NO RESULT: the run failed"
+    "page blurred": "ok: all values right; flagged (direction_unconfirmed, direction_unconfirmed, low_confidence, low_confidence, low_confidence, low_confidence, low_confidence, low_confidence)"
   }
 }
