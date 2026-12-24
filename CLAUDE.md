@@ -34,6 +34,7 @@ Turns a construction change order (PDF or pasted text) into validated JSON with 
 
 ## Skills
 
+- `set-up-and-debug`: install on a new computer, or find out why something fails
 - `add-validation-rule`: add or change a check
 - `change-model-or-prompt`: change the model, the prompt or the fields the model returns
 - `review-change-order`: run one document and explain the result

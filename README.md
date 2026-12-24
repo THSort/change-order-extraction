@@ -70,6 +70,8 @@ Use a model that can read images. If the endpoint rejects images, the tool reads
 | `make setup` fails on an old Python | Install 3.11 or later, delete `.venv` and repeat step 2 |
 | `OCR check skipped on page ...` | The result is still valid, but that page had one reading instead of two, so its scores are lower |
 
+In Claude Code, you can also ask it to set up or debug the project. It follows [`set-up-and-debug`](.claude/skills/set-up-and-debug/SKILL.md).
+
 The exit code is 0 for a result, 1 if the model could not be used, and 2 for bad input or settings. `make` reports any failure as 2.
 
 ## Reading the output
