@@ -66,3 +66,7 @@ I also damaged clean orders on purpose: I removed fields, broke a total, blurred
 - **An amount with no clear plus or minus goes to review.** Most are increases, but guessing the sign wrong is expensive.
 - **Hand-signed approvals can pass without review.** I allowed this after 15 runs on five unapproved documents gave no false approval. A new model should pass the same test first.
 - **I added one setting, `LLM_MODEL`,** because every request has to name a model.
+
+## Use of AI
+
+I built this with Claude Code. The expected answers for the samples came from two separate AI readings of all 36 pages, compared with each other.
