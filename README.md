@@ -4,6 +4,10 @@ Reads a messy construction change order (PDF or pasted text) and prints validate
 
 The model reads the document and quotes its evidence. Ordinary code then checks that evidence and decides how far to trust it. See [WRITEUP.md](WRITEUP.md) for the approach, the results and the known failure modes.
 
+[![Watch the one-minute demo](demo/preview.jpg)](demo/demo.mp4)
+
+*Click for a one-minute demo: two live runs, then how it works. No sound.*
+
 ## Setup
 
 You need Python 3.11 or later, Poppler, Tesseract, and a key for an OpenAI-compatible API.
@@ -119,6 +123,7 @@ The sample PDFs are not in the repo, because they contain names, emails and phon
 | `schema/` | The published JSON Schema |
 | `outputs/` | Results for the six samples, with their review notes in `outputs/review/` |
 | `examples/` | An invented order to try |
+| `demo/` | The demo video |
 | `scripts/` | The helper behind `make samples` |
 | `CLAUDE.md`, `.claude/skills/` | Project rules and step-by-step guides for Claude Code |
 | `.github/workflows/` | Runs `make check` on every pull request and push to `main` |
