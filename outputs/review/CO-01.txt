@@ -13,9 +13,9 @@ EVIDENCE
                                  "DATE: April 11, 2025"
   requested_by         0.75  p2  null
                                  "Deleting/ Relocating Heads per Owner's Rep"
-                                 note: The proposal attributes only the head deletions/relocations to the Owner's Rep; no requester is stated for the whole change.
+                                 note: No requester is named; the proposal attributes only the sprinkler head changes to the Owner's Rep.
   description          0.75  p1  Replace standard valve boxes with traffic rated boxes in overflow parking, install metallic conduit at the pump inlet pipe, and adjust the number of sprinklers and valves in response to field conditions.
-                                 "Item #1- Replace standard valve boxes with traffic rated boxes in overflow parking, install metallic conduit at pump inlet pipe, adjust number of sprinklers and valves in response to field conditions."
+                                 "Replace standard valve boxes with traffic rated boxes in overflow parking, install metallic conduit at pump inlet pipe, adjust number of sprinklers and valves in response to field conditions."
   amount               0.85  p1  1779.00
                                  "The Contract Sum will be increased by $1,779.00"
   schedule_impact_days 0.85  p1  0

@@ -12,8 +12,8 @@ EVIDENCE
                                  note: The attached Change Record carries its own date of October 10, 2019.
   requested_by         0.75  p3  Karen Boone, Project Engineer
                                  "(X) Ordered by Engineer under the terms of Section 1-04.4 of the Standard Specifications"
-                                 note: The form marks only the role Engineer; Karen Boone is named as Project Engineer on the Change Record and checklist.
-  description          0.75  p4  Compensates the Contractor for additional effort associated with loose rip rap obstructions in the drilled shafts and for schedule recovery. Requires shaft work to be complete by October 31, 2019 and embankment work by November 5, 2019, with disincentives for late completion, and adds 20 working days to the Contract.
+                                 note: The form marks only "Engineer"; Karen Boone is named as Project Engineer on the Change Record and checklist.
+  description          0.75  p4  Compensates the Contractor for additional effort associated with loose rip rap obstructions in the shafts and for schedule recovery. Requires shaft work to be complete by October 31, 2019 and embankment work by November 5, 2019, with disincentives for late completion.
                                  "This change order provides compensation for additional effort associated with anticipated loose rip rap obstructions, and guaranteed completion of the shaft work and embankment as stipulated below."
   amount               0.95  p3  780000.00
                                  "ESTIMATED NET CHANGE THIS ORDER: 780,000.00"
@@ -22,4 +22,4 @@ EVIDENCE
                                  note: The unit is working days.
   approval_status      0.75  p3  approved
                                  "EXECUTED: STATE CONSTRUCTION ENGINEER"
-                                 note: Signed in the Executed block and dated 10/23/19, after the Contractor, Project Engineer and Region signed.
+                                 note: The State Construction Engineer signed the Executed block on 10/23/19.

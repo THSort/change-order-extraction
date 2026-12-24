@@ -4,7 +4,7 @@
   "change_order_number": {"value": "1", "confidence": 0.95},
   "date": {"value": "2024-05-14", "confidence": 0.95},
   "requested_by": {"value": null, "confidence": 0.75},
-  "description": {"value": "Removes the roof sweeper piping and relocates the Easy Water System to the basement, relocates valves to existing Chiller-3 so it can be used during the Chiller 2 swap-out, and freezes the heating water lines because existing valves are defective. It also extends the contract time for additional testing of the chillers.", "confidence": 0.75},
+  "description": {"value": "Removes the roof sweeper piping and relocates the Easy Water System to the basement, relocates valves to existing Chiller-3 so it can be used during the Chiller 2 swap-out, and freezes the heating water lines because existing valves are defective. It also extends the contract time for additional chiller testing.", "confidence": 0.75},
   "amount": {"value": -18542.0, "confidence": 0.95},
   "schedule_impact_days": {"value": 90, "confidence": 0.6},
   "approval_status": {"value": "pending", "confidence": 0.75},

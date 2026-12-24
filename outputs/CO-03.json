@@ -4,7 +4,7 @@
   "change_order_number": {"value": "2", "confidence": 0.95},
   "date": {"value": "2019-10-14", "confidence": 0.95},
   "requested_by": {"value": "Karen Boone, Project Engineer", "confidence": 0.75},
-  "description": {"value": "Compensates the Contractor for additional effort associated with loose rip rap obstructions in the drilled shafts and for schedule recovery. Requires shaft work to be complete by October 31, 2019 and embankment work by November 5, 2019, with disincentives for late completion, and adds 20 working days to the Contract.", "confidence": 0.75},
+  "description": {"value": "Compensates the Contractor for additional effort associated with loose rip rap obstructions in the shafts and for schedule recovery. Requires shaft work to be complete by October 31, 2019 and embankment work by November 5, 2019, with disincentives for late completion.", "confidence": 0.75},
   "amount": {"value": 780000.0, "confidence": 0.95},
   "schedule_impact_days": {"value": 20, "confidence": 0.95},
   "approval_status": {"value": "approved", "confidence": 0.75},
