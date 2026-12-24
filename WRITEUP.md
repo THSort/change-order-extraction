@@ -1,93 +1,76 @@
 # Write-up
 
-## Approach
+## The idea
 
-**The model reads and quotes. Code decides how far to trust it.**
+AI models are good at reading messy documents, but they can be wrong and sound sure. So I split the job in two: **the model reads and quotes, and ordinary code decides how far to trust it.**
 
-1. Poppler extracts each page's text and renders it as an image. Both go to the model, because each misses things: text loses signatures, ticks and strike-outs, and images make digits easier to misread.
-2. One request returns each value with the exact words it came from. For amounts and days, the model gives the printed figure and a direction, and code applies the sign.
-3. Tesseract reads each quoted page again. A quote is then looked up in two independent readings.
-4. Rules check totals, dates, direction, number labels and signatures. They never change a value. Where they can, they work out the answer from the print alone and compare it with the model's.
-5. Each field gets the lowest score its evidence allows. The model is never asked how confident it is.
+1. The model gets each page as text and as an image. The text layer misses signatures and ticks, and digits are easy to misread in an image, so it needs both.
+2. For every value, it returns the exact words it came from.
+3. OCR (Tesseract) reads the quoted pages again, as a second opinion.
+4. Code looks for each quote on the page, then checks the totals, dates, plus or minus signs and signatures. It never changes a value.
+5. Each field gets a confidence score based on that evidence. If a check fails or a score is below 0.70, the document goes to a person.
 
-**An example.** CO-02 prints a change of -17,180.23 and a new total of 643,655.00. The total should be 659,655.00. The tool keeps the change, which its line items support, lowers its confidence and asks a person which figure is wrong.
+It's a fixed pipeline, not an agent, because the steps are the same for every document.
 
-**OCR is a check, not a source.** On CO-03 the built-in text reads "STI\BILIZE SIDPE" where Tesseract reads "STABILIZE SLOPE". On CO-04 the text reads 2,548,186.00 where Tesseract reads "27548,186.00". Neither is reliable alone, so agreement raises a score and one miss does not force a review.
+## What it found in the samples
 
-**It is a pipeline, not an agent.** The steps never vary, so there is nothing for an agent to decide.
+| Sample | Result |
+|---|---|
+| CO-01, park irrigation | Review: the order is dated before its own contract |
+| CO-02, bridge | Review: the new total is $16,000 lower than the document's own numbers add up to |
+| CO-03, highway slope | Passed |
+| CO-04, chiller replacement | Review: the text doesn't confirm whether 90 days are added or taken away |
+| CO-05, utility crossing | Passed |
+| CO-06, adult center | Review: the owner's box may have been signed by the contractor |
 
 ## Results
 
-`make eval` runs 13 labelled documents: the six samples, six invented PDFs and one invented text. The seven that turn on signatures run three times, which gives 27 runs of 8 scored fields. Descriptions are not scored.
+I tested on 13 documents: the six samples and seven I made up. The ones that depend on signatures ran three times, because reading ink is the least certain part. That makes 27 runs and 216 values.
 
-| | Claude Opus 5.6 (default) | Claude Haiku 5.5 (much smaller) |
+| | Claude Opus 5.6 (default) | Claude Haiku 5.5 (smaller) |
 |---|---|---|
 | Correct values | 216 of 216 | 195 of 216 |
-| Wrong amount, status or order number, not flagged | 0 | 0 |
-| Clean runs flagged by mistake | 0 of 16 | 10 of 16 |
+| Wrong amount, status or order number that slipped through | 0 | 0 |
+| Runs on good documents flagged for no reason | 0 of 16 | 10 of 16 |
 
-I measured both on 24 December 2026 with the same prompt. The default model ran on the final code. The smaller model ran before the last rule changes, so its counts may differ slightly now.
-
-On the samples, CO-01, 02, 04 and 06 go to review, each for one named reason. CO-03 and CO-05 pass.
+The Opus numbers are from the final code. I ran Haiku just before the last rule changes, so its numbers could be slightly different now.
 
 ## Do the confidence scores mean something?
 
-They rank risk. They are **not** calibrated probabilities, and 0.95 does not mean 95%.
+Yes, as a ranking of what to check first. They aren't probabilities: 0.95 does not mean 95%.
 
-**Wrong answers score lower.** The default model made no errors in the final run, which says nothing about its scores. So I ran the same evaluation on a smaller model that does make errors:
+The default model made no mistakes, so it can't show whether low scores catch them. That's why I also ran the smaller model:
 
-| Score | Right | Wrong |
-|---|---|---|
-| 0.95 | 136 | 3 |
-| 0.90 | 13 | 4 |
-| 0.85 | 17 | 0 |
-| 0.75 | 18 | 3 |
-| 0.60 | 8 | 8 |
-| 0.30 | 3 | 3 |
+- **Scores of 0.70 or more:** 10 of 194 values were wrong (5%).
+- **Scores below 0.70:** 11 of 22 were wrong (50%).
 
-Above the review threshold, 10 of 194 values were wrong (5%). Below it, 11 of 22 were (50%).
+The weakest score was 0.90, which means "not in the document". It was wrong 4 times out of 17.
 
-**Scores react to damage.** I ran nine edits of a clean text, one control and one blurred scan. The edits are removed fields, a reversed direction, a broken total, a competing price, an approval that belongs to another order, and an instruction telling the AI to change the amount.
-- Both models got every value right in all 11. The broken total, the missing amount, the missing approval and the blurred page went to review.
-- With the default model, on the final code, the missing date went to review too. The smaller model ran before that rule existed.
+I also damaged clean orders on purpose: I removed fields, broke a total, blurred a page and added an instruction to the AI in the text. The default model still read every value correctly. The broken total, the blurred page and the missing amount, date and approval all went to review.
 
-**What this does not show**
-- Repeated runs of the same document are not independent, and the counts are small.
-- I wrote the rules after seeing the samples, and adjusted the prompt and one score after early evaluation runs. These are development results. I have not tested on unseen real change orders.
-- Even six out of six correct documents is consistent with a true error rate as high as 39%.
-- The invented signatures are tidier than real ones.
+**This isn't proof.** The test set is small, and I built and tuned the tool while looking at these samples. Real calibration would need a few hundred labelled change orders that the tool has never seen.
 
-Real calibration needs a few hundred labelled orders from your own mix, repeated for each model. Reviewer corrections would supply them.
+## Where it can go wrong
 
-## Failure modes
-
-**Seen**
-- The smaller model often returned no approval status when a form was unsigned or signed only by hand. This goes to review.
-- It took the date and order number from CO-03's cover memo. The quotes were real, so the wrong values scored well, and only other problems in the document triggered review. **A quote proves that words are printed, not that they are the right words.** This is the main remaining risk.
-- A code review found wrong answers that my evaluation had missed because no test document used that wording: "increased by ... Dollars ($12,000.00)" could pass as a decrease, a tick printed after its label confirmed the wrong option, and one OCR reading of a scan was counted as two. Each is fixed and has a test. Others like them probably remain.
-- Early prompts treated an attached price as a request, and once shortened a project name.
-
-**Expected, not seen**
-- **Signatures in a PDF are judged by the model alone.** OCR cannot confirm ink. If the model is wrong, or text in the document fools it, an unsigned order can pass as approved at 0.75. The one injected instruction I tried did not work, which proves little.
-- When a page's own text and its OCR show different figures, nothing is flagged. The score only drops to 0.85, so a PDF with false hidden text could pass.
-- An illegible signature in the wrong box could pass as valid.
-- Numeric dates are read month-first. A day-first order that never reveals its format could be wrong at 0.75.
-- An endpoint that silently ignores images cannot be detected.
-- Direction and label rules are English only.
+- **Right words, wrong place.** This is the biggest risk. A quote proves the words are printed, not that they're the right ones. The smaller model once took the date and order number from a cover memo, and those wrong values scored well. Only other problems in that document sent it to review.
+- **Signatures.** On a PDF, only the model can see ink, so nothing double-checks it. An unsigned order could pass as approved at 0.75.
+- **Hidden text.** If a PDF's text layer and its image show different numbers, the score drops to 0.85 but nothing is flagged.
+- **Dates like 03/04/2025** are read month first, unless other dates in the document show otherwise.
+- **Unusual wording.** The rules are in English and cover the phrasing I thought of. A review of the code found wording my tests had missed. I fixed those cases and added tests, but there are probably more.
+- **Endpoints that ignore images without saying so.** The tool can't tell.
 
 ## Choices you may disagree with
 
-- **`requested_by` is null unless the document shows who asked.** On CO-01, 04 and 05 the contractor or a department is likely, but not stated.
-- **Project and bid numbers are not contract numbers**, so four samples have a null `contract_number`. A contract number whose label is not directly before it, as in a table with a header row, goes to review.
-- **An amount with no sign, direction word or matching totals goes to review**, even though most such amounts are increases. A wrong sign is too costly to assume.
-- **A missing date, amount, order number, project name, description or approval status goes to review.** The null may be right, but every order should have these, so a person should look.
-- **Hand-signed approvals can pass without review.** They were always flagged until 15 runs of five unapproved documents gave no unflagged false approval. A new model should pass the same test first.
-- **`LLM_MODEL` is an addition**, because a request needs a model name.
+- **`requested_by` is often null.** I only fill it in if the document shows who asked, not who probably did.
+- **Bid and project numbers don't count as contract numbers**, so four samples have none.
+- **An amount with no clear plus or minus goes to review.** Most are increases, but guessing the sign wrong is expensive.
+- **Hand-signed approvals can pass without review.** I allowed this after 15 runs on five unapproved documents gave no false approval. A new model should pass the same test first.
+- **I added one setting, `LLM_MODEL`,** because every request has to name a model.
 
-## What I left out
+## What I'd do next
 
-A second model for cross-checking, cloud OCR, splitting files that hold several orders, and any queue or review screen. At higher volume I would add a second reader for amount and approval first, then random checks of documents that were *not* flagged.
+Test on real change orders it hasn't seen. Then add a second model to double-check the amount and approval, and spot-check documents that were *not* flagged. I left out splitting files that hold several orders; those go to review.
 
 ## Use of AI
 
-I built this with Claude Code. The reference answers came from two independent AI readings of all 36 pages, which were then compared.
+I built this with Claude Code. The expected answers for the samples came from two separate AI readings of all 36 pages, compared with each other.
